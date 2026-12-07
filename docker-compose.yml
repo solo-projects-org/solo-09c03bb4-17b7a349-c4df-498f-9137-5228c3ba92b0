@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: charging-billing:latest
+    ports:
+      - "8080:8000"
+    volumes:
+      - billing-data:/data
+    restart: unless-stopped
+
+volumes:
+  billing-data:

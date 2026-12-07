@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>充电站日账单更正台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>充电站日账单更正台</h1>
+  <p class="sub">单站单日 · 分时抄表更正 · 最小改动对平 · 订单锁定 · SQLite 入账</p>
+</header>
+
+<main>
+  <section class="card" id="sec-init">
+    <h2>1. 上传初始化 JSON</h2>
+    <p class="hint">
+      格式：<code>{"date":"YYYY-MM-DD","station":[24小时抄表量],
+      "orders":[{"id":"单号","hours":[24小时用电量],"cap":[24小时可充上限]}]}</code>，
+      均为非负整数 Wh；各小时订单合计须与站表一致。
+      <button id="btn-fill-sample" type="button">填入样例</button>
+      <span class="hint" id="sample-note"></span>
+    </p>
+    <textarea id="init-json" rows="10" spellcheck="false"
+      placeholder="点击「填入样例」自动生成一份 200 单的示例，或粘贴自己的 JSON"></textarea>
+    <div class="row">
+      <button id="btn-init" type="button" class="primary">上传初始化</button>
+      <span id="init-msg" class="msg"></span>
+    </div>
+  </section>
+
+  <section class="card" id="sec-state">
+    <h2>2. 当前站表 <span id="state-date" class="tag"></span></h2>
+    <div id="state-empty" class="hint">尚未初始化。</div>
+    <div id="state-body" hidden>
+      <div class="scroll-x">
+        <table class="grid" id="station-table">
+          <thead><tr id="station-head"></tr></thead>
+          <tbody>
+            <tr id="station-row"></tr>
+            <tr id="hoursum-row"></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">
+        全站总电量 <b id="total-wh"></b> Wh；
+        <span id="balance-state"></span>
+      </p>
+    </div>
+  </section>
+
+  <section class="card" id="sec-correct">
+    <h2>3. 整份更正站表</h2>
+    <p class="hint">
+      输入更正后的 24 小时抄表量（JSON 数组或逗号分隔，非负整数 Wh）。
+      系统以当前明细为基准，求各单各小时改动量绝对值之和最小的方案；
+      已锁定订单保持原明细。新表与调整明细在同一事务生效，无解或保存失败则沿用旧账。
+    </p>
+    <div class="row">
+      <input id="new-station" type="text" class="grow" spellcheck="false"
+        placeholder='例如 [12000, 13500, …] 共 24 个数'>
+      <button id="btn-suggest" type="button">填入扰动建议</button>
+    </div>
+    <div class="row">
+      <button id="btn-preview" type="button">试算调整</button>
+      <button id="btn-apply" type="button" class="primary">确认更正入仓</button>
+      <span id="correct-msg" class="msg"></span>
+    </div>
+    <div id="correct-result"></div>
+  </section>
+
+  <section class="card" id="sec-orders">
+    <h2>4. 订单（<span id="order-count">0</span>）</h2>
+    <p class="hint">锁定前请核对明细；若明细在查看后发生变化，系统会要求重新核对。</p>
+    <div class="scroll-x">
+      <table class="grid" id="orders-table">
+        <thead>
+          <tr><th>订单号</th><th>总电量 (Wh)</th><th>状态</th><th>版本</th><th>操作</th></tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="sec-events">
+    <h2>5. 操作日志</h2>
+    <ul id="events-list" class="events"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>更正与锁定共享同一写锁串行提交；全部写操作单事务完成，失败自动回滚沿用旧账。</p>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
