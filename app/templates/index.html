@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>充电站日账单更正台</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20261207') }}">
 </head>
 <body>
 <header>
@@ -72,7 +72,17 @@
 
   <section class="card" id="sec-orders">
     <h2>4. 订单（<span id="order-count">0</span>）</h2>
-    <p class="hint">锁定前请核对明细；若明细在查看后发生变化，系统会要求重新核对。</p>
+    <p class="hint">
+      点「明细」展开核对：展开面板中的<b>版本、锁定状态、24 小时用量与上限</b>
+      取自同一份已提交账目；面板内的「锁定/解锁」按所显示的状态操作，并提交该明细版本。
+      若该单在查看期间被更正，提交会被拒绝（409），请按提示「重新核对」；
+      服务器上的锁定状态与操作日志不会丢失。
+      可在两个浏览器标签页同时打开本页，一个标签页更正站表、另一个展开明细演示锁定。
+      <a class="demo-link" href="/" target="_blank" rel="noopener">在新标签页打开本页 ↗</a>
+    </p>
+    <div class="row orders-msg-row">
+      <span id="orders-msg" class="msg" role="status" aria-live="polite"></span>
+    </div>
     <div class="scroll-x">
       <table class="grid" id="orders-table">
         <thead>
@@ -93,6 +103,6 @@
   <p>更正与锁定共享同一写锁串行提交；全部写操作单事务完成，失败自动回滚沿用旧账。</p>
 </footer>
 
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js', v='20261207') }}"></script>
 </body>
 </html>

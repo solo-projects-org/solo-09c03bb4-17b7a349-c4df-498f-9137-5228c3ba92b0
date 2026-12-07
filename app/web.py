@@ -190,6 +190,7 @@ def create_app(config=None):
                             "message": "该订单明细已变更（期间可能发生过更正），"
                             "请重新核对后再锁定",
                             "version": row["version"],
+                            "locked": bool(row["locked"]),
                         }
                     ),
                     409,

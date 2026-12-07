@@ -164,3 +164,130 @@ footer {
   color: var(--muted);
   font-size: 12px;
 }
+
+/* ------------------------------------------------------------------ */
+/* 展开明细面板（快照驱动的锁定/解锁）                                  */
+/* ------------------------------------------------------------------ */
+
+tr.detail-row > td {
+  background: #fbfdfc;
+  border-top: 2px solid var(--accent);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 720px;
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.detail-summary {
+  line-height: 1.7;
+}
+
+.detail-summary .ver-tag {
+  color: var(--accent-dark);
+}
+
+.snapshot-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-actions .btn-panel-lock {
+  min-width: 76px;
+}
+
+.btn-detail[aria-expanded="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.detail-loading {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+.detail-grid {
+  margin-top: 0;
+}
+
+.detail-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.detail-notice .notice-icon {
+  font-weight: 700;
+}
+
+.detail-notice .notice-text {
+  flex: 1;
+  min-width: 200px;
+}
+
+.detail-notice.stale {
+  background: var(--warn-bg);
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.detail-notice.error {
+  background: #fef2f2;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.detail-notice.ok {
+  background: #f0fdf4;
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.detail-notice button.small {
+  margin-left: auto;
+}
+
+.orders-msg-row {
+  margin-top: 8px;
+  min-height: 20px;
+}
+
+.demo-link {
+  color: var(--accent-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 12px;
+  border-bottom: 1px dashed var(--accent);
+  margin-left: 4px;
+}
+
+.demo-link:hover {
+  color: var(--accent);
+}
